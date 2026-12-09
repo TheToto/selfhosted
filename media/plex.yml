@@ -1,6 +1,6 @@
 services:
   plex:
-    image: linuxserver/plex:1.43.6.11212-fa660d0cd-ls336
+    image: linuxserver/plex:1.43.6.11212-fa660d0cd-ls337
     restart: unless-stopped
     networks:
       - global_net
