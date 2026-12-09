@@ -1,6 +1,6 @@
 services:
   jellyfin:
-    image: linuxserver/jellyfin:12.4ubu2604-ls62
+    image: linuxserver/jellyfin:12.4ubu2604-ls63
     restart: unless-stopped
     networks:
       - global_net
@@ -36,7 +36,7 @@ services:
       - "traefik.http.middlewares.jellyfin-mw.headers.customFrameOptionsValue='allow-from https://jellyfin.thetoto.fr'"
 
   meilisearch: # port: 7700
-    image: getmeili/meilisearch:v1.59.0
+    image: getmeili/meilisearch:v1.60.0
     restart: unless-stopped
     networks:
       - jellyfin
