@@ -26,7 +26,7 @@ services:
       - 1.0.0.1
 
   qui:
-    image: ghcr.io/autobrr/qui:v1.38.0
+    image: ghcr.io/autobrr/qui:v1.39.0
     restart: unless-stopped
     networks:
       - global_net
@@ -47,7 +47,7 @@ services:
       QUI__OIDC_DISABLE_BUILT_IN_LOGIN: true
 
   autobrr:
-    image: ghcr.io/autobrr/autobrr:v1.92.0
+    image: ghcr.io/autobrr/autobrr:v1.93.0
     restart: unless-stopped
     user: ${TORRENT_UID}:${GID}
     volumes:
@@ -69,7 +69,7 @@ services:
       AUTOBRR__OIDC_DISABLE_BUILT_IN_LOGIN: true
 
   prowlarr:
-    image: linuxserver/prowlarr:3.1.0.5799-ls172
+    image: linuxserver/prowlarr:3.1.0.5799-ls173
     restart: unless-stopped
     networks:
       - global_net
