@@ -1,12 +1,13 @@
 services:
   immich:
     container_name: immich_server
-    image: ghcr.io/immich-app/immich-server:v3.4.3
+    image: ghcr.io/immich-app/immich-server:v4.0.1
     networks:
       - immich
       - global_net
     volumes:
       - ${UPLOAD_LOCATION}:/usr/src/app/upload
+      - cache:/cache
     environment:
       TZ: Europe/Paris
       UPLOAD_LOCATION: ${UPLOAD_LOCATION}
@@ -26,7 +27,7 @@ services:
 
   immich-machine-learning:
     container_name: immich_machine_learning
-    image: ghcr.io/immich-app/immich-machine-learning:v3.4.3
+    image: ghcr.io/immich-app/immich-machine-learning:v4.0.1
     networks:
       - immich
     volumes:
@@ -42,7 +43,7 @@ services:
 
   database:
     container_name: immich_postgres
-    image: ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0
+    image: ghcr.io/immich-app/postgres:19-vectorchord1.5.0-upgrade
     networks:
       - immich
     environment:
@@ -58,6 +59,7 @@ services:
 volumes:
   pgdata:
   model-cache:
+  cache:
 
 networks:
   immich:
