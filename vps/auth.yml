@@ -2,10 +2,14 @@ services:
   id:
     image: ghcr.io/pocket-id/pocket-id:v3.3.0
     restart: unless-stopped
+    depends_on:
+      pocketid-init:
+        condition: service_completed_successfully
     networks:
       - global_net
     volumes:
       - pocketid-data:/app/data
+      - pocketid-cache:/app/cache
     labels:
       - 'traefik.enable=true'
       - 'traefik.http.routers.id.entrypoints=https'
@@ -15,8 +19,19 @@ services:
       APP_URL: https://id.${APP_DOMAIN}
       TRUST_PROXY: true
 
+  pocketid-init:
+    image: busybox:1.37
+    user: "0:0"
+    restart: "no"
+    network_mode: none
+    volumes:
+      - pocketid-data:/app/data
+      - pocketid-cache:/app/cache
+    command: ["sh", "-c", "chown -R 65532:65532 /app/data /app/cache"]
+
 volumes:
   pocketid-data:
+  pocketid-cache:
 
 networks:
   global_net:
