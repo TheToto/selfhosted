@@ -47,7 +47,7 @@ services:
       - sparky-uploads:/app/SparkyFitnessServer/uploads
 
   fitness:
-    image: codewithcj/sparkyfitness:v1.13.2
+    image: codewithcj/sparkyfitness:v1.14.0
     labels:
       - 'traefik.enable=true'
       - 'traefik.http.routers.fitness.entrypoints=https'
