@@ -1,6 +1,6 @@
 services:
   jellyfin:
-    image: linuxserver/jellyfin:12.4ubu2604-ls65
+    image: linuxserver/jellyfin:12.4ubu2604-ls66
     restart: unless-stopped
     networks:
       - global_net
