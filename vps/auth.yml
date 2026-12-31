@@ -1,6 +1,6 @@
 services:
   id:
-    image: ghcr.io/pocket-id/pocket-id:v3.5.0
+    image: ghcr.io/pocket-id/pocket-id:v3.6.0
     restart: unless-stopped
     depends_on:
       pocketid-init:
